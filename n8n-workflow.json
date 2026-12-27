@@ -1,0 +1,152 @@
+{
+  "name": "Good Works Studio - SEC Form D Operating Company Leads to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SEC Form D Operating Company Leads to Google Sheets\n\nBy **Good Works Studio**. Daily schedule runs the Apify Actor **SEC Form D Operating Company Leads – New Money Raised** and appends flat CRM-ready rows to Google Sheets.\n\nPooled funds and SPVs are left out by default. Each lead includes new money raised since the prior filing.\n\n### Setup\n1. Open **Run SEC Form D Actor** and select the credential **Apify Bearer Auth** (Header Auth). Set the header name to `Authorization` and the value to `Bearer` plus your own Apify API token. Do not paste the token into a node field.\n2. Open **Google Sheets Append Row**, connect your Google Sheets credential, and replace `YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID.\n3. Add a header row: filingDate, companyName, industryGroup, leadScore, newMoneyRaisedUsd, amountSoldUsd, primaryContactName, phone, city, state, deltaStatus, sourceUrl.\n4. Adjust `dateFrom`, `dateTo`, and `maxItems` in the Actor request body if needed.\n5. Run once manually, then turn the daily schedule on.\n\n### Required credentials\n- Apify Header Auth (`httpHeaderAuth`), named **Apify Bearer Auth**\n- Google Sheets\n\n### Expected output\nOne Google Sheets row per operating-company lead, with company, industry, priority score, new money raised, amount sold, executive name, phone, location, delta status, and SEC filing link.\n\nPrice: $0.005 per run plus $0.015 per lead returned. 100 leads = $1.51.\nStore: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enriched",
+        "height": 620,
+        "width": 460,
+        "color": 4
+      },
+      "id": "a1sec-note",
+      "name": "Setup and expected output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a1sec-schedule",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/goodworksstudio~sec-form-d-funding-leads-enriched/run-sync-get-dataset-items?memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dateFrom\": \"2026-12-15\", \"dateTo\": \"2026-12-26\", \"operatingCompaniesOnly\": true, \"computeNewMoneyDelta\": true, \"maxItems\": 4}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "a1sec-http",
+      "name": "Run SEC Form D Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "filingDate": "={{ $json.filingDate }}",
+            "companyName": "={{ $json.companyName }}",
+            "industryGroup": "={{ $json.industryGroup }}",
+            "leadScore": "={{ $json.leadScore }}",
+            "newMoneyRaisedUsd": "={{ $json.newMoneyRaisedUsd }}",
+            "amountSoldUsd": "={{ $json.amountSoldUsd }}",
+            "primaryContactName": "={{ $json.primaryContactName }}",
+            "phone": "={{ $json.phone }}",
+            "city": "={{ $json.city }}",
+            "state": "={{ $json.state }}",
+            "deltaStatus": "={{ $json.deltaStatus }}",
+            "sourceUrl": "={{ $json.sourceUrl }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "a1sec-sheets",
+      "name": "Google Sheets Append Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run SEC Form D Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SEC Form D Actor": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets Append Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,35 @@
+# SEC Form D Operating Company Leads – New Money Raised
+
+> CRM-ready SEC Form D and Form D/A funding leads for operating companies, by Good Works Studio. Pooled funds and SPVs are left out by default. Each lead shows the new money raised since the company's prior filing, an executive name and phone, a 0–100 priority score, and the SEC filing link.
+
+## Who it is for
+
+B2B sales and outbound teams, recruiters, and funding researchers who want newly funded operating companies, not hedge funds, pooled funds, or SPVs.
+
+## Problem it solves
+
+A plain SEC Form D feed mixes operating companies with pooled investment funds and SPVs, reports the cumulative amount sold rather than new money, and stores related persons as nested data. This Actor returns flat operating-company leads and shows new money raised since the prior filing.
+
+## Links
+
+- Apify Store: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enriched
+- Apify MCP, pinned to this Actor: https://mcp.apify.com?tools=goodworksstudio/sec-form-d-funding-leads-enriched
+- Publisher: Good Works Studio
+
+## Pricing
+
+Pay per event. $0.005 per run plus $0.015 per lead returned.
+100 operating-company leads = $1.51 ($0.005 run start + $0.015 × 100).
+No subscription. Pooled funds that are filtered out are not charged. No SEC API key.
+
+## Inputs
+
+No field is required. Optional fields: dateFrom, dateTo (YYYY-MM-DD; default last 14 days), operatingCompaniesOnly (default true), computeNewMoneyDelta (default true), state, industry, minAmountSold, maxItems (default 25, 1–500).
+
+## Outputs
+
+Flat rows: companyName, industryGroup, isOperatingCompany, amountSoldUsd, previousAmountSoldUsd, newMoneyRaisedUsd, deltaStatus, leadScore, leadScoreReasons, primaryContactName, primaryContactRole, phone, city, state, zipCode, filingDate, isAmendment, sourceUrl, and an SEC audit receipt.
+
+## Verified example
+
+From a verified run on December 27, 2026: Lirio, Inc. showed $18,878,500 sold in total and $17,278,500 new money since its prior filing, executive Michael R West, priority score 93. Siftsy, LLC showed $395,000 sold in total and $0 new money since its prior filing.

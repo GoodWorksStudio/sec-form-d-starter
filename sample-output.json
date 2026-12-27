@@ -1,0 +1,302 @@
+[
+  {
+    "companyName": "Siftsy, LLC",
+    "industryGroup": "Other Technology",
+    "isOperatingCompany": true,
+    "amountSoldUsd": 395000,
+    "previousAmountSoldUsd": 395000,
+    "newMoneyRaisedUsd": 0,
+    "deltaStatus": "computed",
+    "leadScore": 50,
+    "leadScoreReasons": [
+      "Verified operating company (non-fund)",
+      "No fresh capital reported",
+      "Executive contact and issuer phone present",
+      "Recently filed (<= 7 days)"
+    ],
+    "primaryContactName": "Leon Lyakovetsky",
+    "primaryContactRole": "Executive Officer",
+    "phone": "6463896186",
+    "city": "NEW YORK",
+    "state": "NY",
+    "zipCode": "10016",
+    "filingDate": "2026-12-23",
+    "isAmendment": true,
+    "isFirstSale": false,
+    "firstSaleDate": "2025-08-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2171147/000217114726000002/0002171147-26-000002-index.htm",
+    "auditReceipt": {
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2171147/000217114726000002/0002171147-26-000002-index.htm",
+      "xmlUrl": "https://www.sec.gov/Archives/edgar/data/2171147/000217114726000002/primary_doc.xml",
+      "accessionNumber": "0002171147-26-000002",
+      "cik": "0002171147",
+      "pulledAtUtc": "2026-12-27T14:19:11.285Z",
+      "priorAccessionNumber": "0002171147-26-000001",
+      "priorFilingDate": "2026-12-22"
+    },
+    "cik": "0002171147",
+    "accessionNumber": "0002171147-26-000002",
+    "totalOfferingAmount": 395000,
+    "totalAmountSold": 395000,
+    "previousAmountSold": 395000,
+    "newMoneyRaised": 0,
+    "totalRemaining": 0,
+    "industryGroupType": "Other Technology",
+    "federalExemptions": [
+      "06b"
+    ],
+    "dateOfFirstSale": "2025-08-30",
+    "stateOrCountry": "NY",
+    "relatedPersons": [
+      {
+        "name": "Leon Lyakovetsky",
+        "roles": [
+          "Executive Officer",
+          "Director"
+        ],
+        "clarification": "Manager of the LLC"
+      },
+      {
+        "name": "Brett Dashevsky",
+        "roles": [
+          "Executive Officer",
+          "Director"
+        ],
+        "clarification": "Manager of the LLC"
+      }
+    ],
+    "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171147/000217114726000002/0002171147-26-000002-index.htm"
+  },
+  {
+    "companyName": "Condra, Inc",
+    "industryGroup": "Other Technology",
+    "isOperatingCompany": true,
+    "amountSoldUsd": 75000,
+    "previousAmountSoldUsd": 75000,
+    "newMoneyRaisedUsd": 0,
+    "deltaStatus": "computed",
+    "leadScore": 50,
+    "leadScoreReasons": [
+      "Verified operating company (non-fund)",
+      "No fresh capital reported",
+      "Executive contact and issuer phone present",
+      "Recently filed (<= 7 days)"
+    ],
+    "primaryContactName": "George Edison Sens",
+    "primaryContactRole": "Executive Officer",
+    "phone": "4805604632",
+    "city": "Wexford",
+    "state": "PA",
+    "zipCode": "15090",
+    "filingDate": "2026-12-23",
+    "isAmendment": true,
+    "isFirstSale": false,
+    "firstSaleDate": "2026-12-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2170767/000217076726000002/0002170767-26-000002-index.htm",
+    "auditReceipt": {
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2170767/000217076726000002/0002170767-26-000002-index.htm",
+      "xmlUrl": "https://www.sec.gov/Archives/edgar/data/2170767/000217076726000002/primary_doc.xml",
+      "accessionNumber": "0002170767-26-000002",
+      "cik": "0002170767",
+      "pulledAtUtc": "2026-12-27T14:19:12.007Z",
+      "priorAccessionNumber": "0002170767-26-000001",
+      "priorFilingDate": "2026-12-17"
+    },
+    "cik": "0002170767",
+    "accessionNumber": "0002170767-26-000002",
+    "totalOfferingAmount": 75000,
+    "totalAmountSold": 75000,
+    "previousAmountSold": 75000,
+    "newMoneyRaised": 0,
+    "totalRemaining": 0,
+    "industryGroupType": "Other Technology",
+    "federalExemptions": [
+      "06b"
+    ],
+    "dateOfFirstSale": "2026-12-08",
+    "stateOrCountry": "PA",
+    "relatedPersons": [
+      {
+        "name": "George Edison Sens",
+        "roles": [
+          "Executive Officer",
+          "Director",
+          "Promoter"
+        ],
+        "clarification": "President, Chief Executive Officer and Co-Founder."
+      },
+      {
+        "name": "George Henry Sens",
+        "roles": [
+          "Director",
+          "Promoter"
+        ],
+        "clarification": "Corporate Secretary and Co-Founder."
+      },
+      {
+        "name": "Keller Edison Sens",
+        "roles": [
+          "Executive Officer",
+          "Director",
+          "Promoter"
+        ],
+        "clarification": "Co-Founder responsible for technology, information technology, cybersecurity and data security policy."
+      }
+    ],
+    "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2170767/000217076726000002/0002170767-26-000002-index.htm"
+  },
+  {
+    "companyName": "WaterScore, Inc.",
+    "industryGroup": "Other Technology",
+    "isOperatingCompany": true,
+    "amountSoldUsd": 300000,
+    "previousAmountSoldUsd": 300000,
+    "newMoneyRaisedUsd": 0,
+    "deltaStatus": "computed",
+    "leadScore": 50,
+    "leadScoreReasons": [
+      "Verified operating company (non-fund)",
+      "No fresh capital reported",
+      "Executive contact and issuer phone present",
+      "Recently filed (<= 7 days)"
+    ],
+    "primaryContactName": "Timothy J Hazlett",
+    "primaryContactRole": "Executive Officer",
+    "phone": "(813) 786-1715",
+    "city": "CRAIG",
+    "state": "CO",
+    "zipCode": "81625",
+    "filingDate": "2026-12-23",
+    "isAmendment": true,
+    "isFirstSale": false,
+    "firstSaleDate": "2026-12-08",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2167446/000216744626000002/0002167446-26-000002-index.htm",
+    "auditReceipt": {
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2167446/000216744626000002/0002167446-26-000002-index.htm",
+      "xmlUrl": "https://www.sec.gov/Archives/edgar/data/2167446/000216744626000002/primary_doc.xml",
+      "accessionNumber": "0002167446-26-000002",
+      "cik": "0002167446",
+      "pulledAtUtc": "2026-12-27T14:19:12.859Z",
+      "priorAccessionNumber": "0002167446-26-000001",
+      "priorFilingDate": "2026-12-23"
+    },
+    "cik": "0002167446",
+    "accessionNumber": "0002167446-26-000002",
+    "totalOfferingAmount": 2500000,
+    "totalAmountSold": 300000,
+    "previousAmountSold": 300000,
+    "newMoneyRaised": 0,
+    "totalRemaining": 2200000,
+    "industryGroupType": "Other Technology",
+    "federalExemptions": [
+      "06b"
+    ],
+    "dateOfFirstSale": "2026-12-08",
+    "stateOrCountry": "CO",
+    "relatedPersons": [
+      {
+        "name": "Timothy J Hazlett",
+        "roles": [
+          "Executive Officer",
+          "Director",
+          "Promoter"
+        ],
+        "clarification": "Founder; Chief Executive Officer, President, Chief Financial Officer, Treasurer and Secretary; sole director."
+      },
+      {
+        "name": "Thomas Francis Fragala",
+        "roles": [
+          "Executive Officer",
+          "Promoter"
+        ],
+        "clarification": "Head of Operations; Co-founder; elected as a non-employee officer in the November 17 organizational consent."
+      },
+      {
+        "name": "Dennis Jay Cagan",
+        "roles": [
+          "Promoter"
+        ],
+        "clarification": "Non-employee Advisor/Consultant"
+      }
+    ],
+    "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2167446/000216744626000002/0002167446-26-000002-index.htm"
+  },
+  {
+    "companyName": "Exotics Network, Inc.",
+    "industryGroup": "Other",
+    "isOperatingCompany": true,
+    "amountSoldUsd": 1500000,
+    "previousAmountSoldUsd": 1500000,
+    "newMoneyRaisedUsd": 0,
+    "deltaStatus": "computed",
+    "leadScore": 50,
+    "leadScoreReasons": [
+      "Verified operating company (non-fund)",
+      "No fresh capital reported",
+      "Executive contact and issuer phone present",
+      "Recently filed (<= 7 days)"
+    ],
+    "primaryContactName": "Adal Adonis Ordonez",
+    "primaryContactRole": "Executive Officer",
+    "phone": "(956) 458-0376",
+    "city": "AUSTIN",
+    "state": "TX",
+    "zipCode": "78617",
+    "filingDate": "2026-12-23",
+    "isAmendment": true,
+    "isFirstSale": false,
+    "firstSaleDate": "2026-09-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2160369/000216036926000002/0002160369-26-000002-index.htm",
+    "auditReceipt": {
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2160369/000216036926000002/0002160369-26-000002-index.htm",
+      "xmlUrl": "https://www.sec.gov/Archives/edgar/data/2160369/000216036926000002/primary_doc.xml",
+      "accessionNumber": "0002160369-26-000002",
+      "cik": "0002160369",
+      "pulledAtUtc": "2026-12-27T14:19:14.210Z",
+      "priorAccessionNumber": "0002160369-26-000001",
+      "priorFilingDate": "2026-10-15"
+    },
+    "cik": "0002160369",
+    "accessionNumber": "0002160369-26-000002",
+    "totalOfferingAmount": 1500000,
+    "totalAmountSold": 1500000,
+    "previousAmountSold": 1500000,
+    "newMoneyRaised": 0,
+    "totalRemaining": 0,
+    "industryGroupType": "Other",
+    "federalExemptions": [
+      "06b"
+    ],
+    "dateOfFirstSale": "2026-09-30",
+    "stateOrCountry": "TX",
+    "relatedPersons": [
+      {
+        "name": "Adal Adonis Ordonez",
+        "roles": [
+          "Executive Officer",
+          "Director"
+        ]
+      },
+      {
+        "name": "Anand Clemens Wadhwa",
+        "roles": [
+          "Executive Officer",
+          "Director"
+        ]
+      },
+      {
+        "name": "Christian Larsen",
+        "roles": [
+          "Director"
+        ]
+      },
+      {
+        "name": "Robert Epstein",
+        "roles": [
+          "Director"
+        ]
+      }
+    ],
+    "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2160369/000216036926000002/0002160369-26-000002-index.htm"
+  }
+]

@@ -1,5 +1,7 @@
 # SEC Form D Operating Company Leads – starter kit
 
+![Demo: SEC Form D operating-company leads, before and after](https://raw.githubusercontent.com/GoodWorksStudio/sec-form-d-starter/main/demo.gif)
+
 By **Good Works Studio**.
 
 This starter kit calls the Apify Actor **SEC Form D Operating Company Leads – New Money Raised** and drops CRM-ready operating-company funding leads into Google Sheets.

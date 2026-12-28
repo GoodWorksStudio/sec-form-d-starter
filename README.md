@@ -8,6 +8,8 @@ This starter kit calls the Apify Actor **SEC Form D Operating Company Leads – 
 
 Store listing: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enriched
 
+> **Ready-to-run $19 toolkit (one-time):** Want the zero-dependency Python 3 + local SQLite deduplication pipeline (`--dry-run` included), 5-node n8n workflow, and Claude/Cursor MCP config in one download? [Get the SEC Form D Fresh-Money Lead Pipeline ($19)](https://goodworksstudio.gumroad.com/l/gxpbst) — or email `aiteamsetup@mail.grokbot.com` for a fixed-price n8n install ($250–$500).
+
 ## What you get
 
 - Operating-company Form D leads. Pooled funds and SPVs are excluded by default.

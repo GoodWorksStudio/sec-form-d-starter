@@ -1,11 +1,11 @@
 {
-  "name": "Good Works Studio - SEC Form D Operating Company Leads to Google Sheets",
+  "name": "Daily SEC Form D Operating Company Leads to Google Sheets & Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## SEC Form D Operating Company Leads to Google Sheets\n\nBy **Good Works Studio**. Daily schedule runs the Apify Actor **SEC Form D Operating Company Leads – New Money Raised** and appends flat CRM-ready rows to Google Sheets.\n\nPooled funds and SPVs are left out by default. Each lead includes new money raised since the prior filing.\n\n### Setup\n1. Open **Run SEC Form D Actor** and select the credential **Apify Bearer Auth** (Header Auth). Set the header name to `Authorization` and the value to `Bearer` plus your own Apify API token. Do not paste the token into a node field.\n2. Open **Google Sheets Append Row**, connect your Google Sheets credential, and replace `YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID.\n3. Add a header row: filingDate, companyName, industryGroup, leadScore, newMoneyRaisedUsd, amountSoldUsd, primaryContactName, phone, city, state, deltaStatus, sourceUrl.\n4. Adjust `dateFrom`, `dateTo`, and `maxItems` in the Actor request body if needed.\n5. Run once manually, then turn the daily schedule on.\n\n### Required credentials\n- Apify Header Auth (`httpHeaderAuth`), named **Apify Bearer Auth**\n- Google Sheets\n\n### Expected output\nOne Google Sheets row per operating-company lead, with company, industry, priority score, new money raised, amount sold, executive name, phone, location, delta status, and SEC filing link.\n\nPrice: $0.005 per run plus $0.015 per lead returned. 100 leads = $1.51.\nStore: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enriched",
-        "height": 620,
-        "width": 460,
+        "content": "## Daily SEC Form D Operating Company Leads to Google Sheets & Slack\n\nBy **Good Works Studio**. Runs daily on a schedule, calls the Apify Actor **SEC Form D Operating Company Leads \u2013 New Money Raised**, logs every operating-company lead to Google Sheets, and alerts Slack on fresh high-priority raises.\n\nPooled funds and SPVs are excluded by default. Each lead includes **new money raised** since the prior filing so cumulative Form D/A totals do not trigger false alerts.\n\n### Setup\n1. Open **Run SEC Form D Actor** and select or create a Header Auth credential named **Apify Bearer Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Open **Google Sheets Append Row**, connect Google Sheets, and set your target Spreadsheet ID with header columns: `filingDate, companyName, industryGroup, leadScore, newMoneyRaisedUsd, amountSoldUsd, primaryContactName, phone, city, state, deltaStatus, sourceUrl`.\n3. Open **Filter Fresh High-Priority Raises** to adjust your minimum `newMoneyRaisedUsd` (default `> 0`) or `leadScore` (default `>= 70`).\n4. Open **Notify Sales Team on Slack**, connect Slack, and pick your sales channel.\n5. Run once manually to verify, then activate the daily schedule.\n\n### Pricing\n$0.005 per run + $0.015 per operating-company lead returned ($1.51 per 100 leads).\nActor: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enriched\nStarter repo: https://github.com/GoodWorksStudio/sec-form-d-starter",
+        "height": 680,
+        "width": 480,
         "color": 4
       },
       "id": "a1sec-note",
@@ -13,8 +13,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -520,
-        -280
+        -540,
+        -300
       ]
     },
     {
@@ -55,7 +55,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"dateFrom\": \"2026-12-15\", \"dateTo\": \"2026-12-26\", \"operatingCompaniesOnly\": true, \"computeNewMoneyDelta\": true, \"maxItems\": 4}",
+        "jsonBody": "={{ JSON.stringify({ dateFrom: $now.minus({ days: 1 }).toFormat('yyyy-MM-dd'), dateTo: $now.toFormat('yyyy-MM-dd'), operatingCompaniesOnly: true, computeNewMoneyDelta: true, maxItems: 25 }) }}",
         "options": {
           "timeout": 300000
         }
@@ -115,6 +115,67 @@
         540,
         0
       ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cond-new-money",
+              "leftValue": "={{ Number($json.newMoneyRaisedUsd || 0) }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "cond-lead-score",
+              "leftValue": "={{ Number($json.leadScore || 0) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1sec-if",
+      "name": "Filter Fresh High-Priority Raises",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ `*New SEC Form D Lead:* ${$json.companyName} (${$json.city}, ${$json.state})\\n*New Money Raised:* $${Number($json.newMoneyRaisedUsd || 0).toLocaleString()} (Total Sold: $${Number($json.amountSoldUsd || 0).toLocaleString()})\\n*Priority Score:* ${$json.leadScore}/100 | *Industry:* ${$json.industryGroup}\\n*Contact:* ${$json.primaryContactName || 'N/A'} | *Phone:* ${$json.phone || 'N/A'}\\n*Filing:* ${$json.sourceUrl}` }}",
+        "otherOptions": {}
+      },
+      "id": "a1sec-slack",
+      "name": "Notify Sales Team on Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1060,
+        -60
+      ]
     }
   ],
   "connections": {
@@ -138,6 +199,29 @@
             "index": 0
           }
         ]
+      ]
+    },
+    "Google Sheets Append Row": {
+      "main": [
+        [
+          {
+            "node": "Filter Fresh High-Priority Raises",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fresh High-Priority Raises": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales Team on Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     }
   },

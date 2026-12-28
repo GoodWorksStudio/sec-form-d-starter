@@ -10,6 +10,12 @@ Store listing: https://apify.com/goodworksstudio/sec-form-d-funding-leads-enrich
 
 > **Ready-to-run $19 toolkit (one-time):** Want the zero-dependency Python 3 + local SQLite deduplication pipeline (`--dry-run` included), 5-node n8n workflow, and Claude/Cursor MCP config in one download? [Get the SEC Form D Fresh-Money Lead Pipeline ($19)](https://goodworksstudio.gumroad.com/l/gxpbst) — or email `aiteamsetup@mail.grokbot.com` for a fixed-price n8n install ($250–$500).
 
+## Free sample: 25 fresh operating-company raises
+
+[Download `sample-25-fresh-raises.csv`](https://github.com/GoodWorksStudio/sec-form-d-starter/blob/main/sample-25-fresh-raises.csv) (raw: [sample-25-fresh-raises.csv](https://raw.githubusercontent.com/GoodWorksStudio/sec-form-d-starter/main/sample-25-fresh-raises.csv)).
+
+25 real SEC Form D/A rows returned by the live Actor `goodworksstudio/sec-form-d-funding-leads-enriched` on December 28, 2026 (filing dates December 22-28, 2026). Pooled funds, DSTs, REITs, and fund-style vehicles are left out, and every row shows new money raised since the prior filing above $0. Each row was checked against the SEC filing XML and the prior filing. Columns: Filing Date, Company, New Money Raised (USD), Cumulative Sold (USD), Executive Name, Role, Phone, State, Priority Score, Direct SEC Filing URL.
+
 ## What you get
 
 - Operating-company Form D leads. Pooled funds and SPVs are excluded by default.
@@ -89,6 +95,7 @@ From the verified 512 MB run on December 27, 2026 (build 1.0.7, run `FhIwLl0SKkA
 - `sample-input.json` — input used for the verified run
 - `sample-output.json` — dataset rows from that run
 - `sample-output.csv` — the same verified rows as flat columns
+- `sample-25-fresh-raises.csv` — free 25-row sample of fresh operating-company raises (December 22-28, 2026)
 - `llms.txt` — short factual summary for AI search and assistants
 - `n8n-workflow.json` — import into n8n: Schedule Trigger → SEC Form D Actor → Google Sheets Append Row
 - `make-blueprint-guide.md` — 3-step Make.com setup

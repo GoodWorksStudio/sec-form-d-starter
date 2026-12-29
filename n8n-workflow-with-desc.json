@@ -1,0 +1,1676 @@
+{
+  "name": "Find companies that just raised new money from SEC Form D and send new leads to Sheets, HubSpot and Slack",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7c8dd3c6-5ad0-40be-94d0-9ae789b1242a",
+      "name": "Dry run with sample data (no accounts)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "46184fa9-a82d-44a8-838a-ce45c2d1b70c",
+      "name": "Run now (manual)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "0727a4c4-0560-42fb-855a-04b63016fe25",
+      "name": "Every weekday morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0950ccdd-b5f4-48a6-b7cc-341e4452bb6d",
+              "name": "dryRunTrigger",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5fd9aa10-30f9-4bf8-8536-4c8ff787ad35",
+      "name": "Mark dry run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95968893-3d97-40d6-a267-73efd82fb28c",
+              "name": "dryRunTrigger",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "59c641e0-fb12-4f8f-81bc-24b7116d6a8b",
+      "name": "Mark live run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98edfde4-65ae-4103-812a-345ef4565ebd",
+              "name": "dryRun",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "04184425-7c88-4f4d-8e20-dad2045402c4",
+              "name": "lookbackDays",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "b507c2da-8b25-4872-9284-9eb1f0daf60d",
+              "name": "maxLeadsPerRun",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "70e70245-2c29-4b54-a672-1502f9e313d6",
+              "name": "maxApifyChargeUsd",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "48a27761-b956-4cc3-a42a-bfcf343d633d",
+              "name": "minNewMoneyUsd",
+              "value": 100000,
+              "type": "number"
+            },
+            {
+              "id": "924a0190-69fa-48be-a1d2-bd7a22fcf1ef",
+              "name": "largeRaiseUsd",
+              "value": 5000000,
+              "type": "number"
+            },
+            {
+              "id": "1819179d-bba5-4be1-80ef-8f98bdf51eee",
+              "name": "states",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c367495e-44a2-4d6d-8638-44386a78a615",
+              "name": "industries",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "78d1cc14-465e-4151-a46b-beb57dfbd770",
+              "name": "excludeIndustries",
+              "value": "Real Estate, Commercial, Residential, REITs and Finance",
+              "type": "string"
+            },
+            {
+              "id": "c973e9e7-1b00-448e-ac74-8520d9fb4a54",
+              "name": "includeNoNewMoneyAmendments",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "9491877b-f319-4ac6-90c5-000858538c88",
+              "name": "enableAiOpener",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "26a3c2de-bc24-4481-8f7d-98675017f682",
+              "name": "enableHubSpot",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "f1b1787b-e3c8-4123-8c48-06b0827dbd16",
+              "name": "spreadsheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "f2e5a646-c4e4-4f58-bdde-95209a547b0d",
+              "name": "leadsTab",
+              "value": "Leads",
+              "type": "string"
+            },
+            {
+              "id": "254814cf-76e5-4335-8cdb-afd2d3383bcc",
+              "name": "slackChannel",
+              "value": "YOUR_SLACK_CHANNEL_ID",
+              "type": "string"
+            },
+            {
+              "id": "37893d03-6d23-4217-b287-14c10e4743bf",
+              "name": "digestEmailTo",
+              "value": "YOUR_EMAIL",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "5225e3c0-439a-418d-836d-7f0474cbf35a",
+      "name": "Lead settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = Object.assign({}, $input.first().json);\nconst problems = [];\nconst dryRun = s.dryRunTrigger === true || s.dryRun === true;\nconst num = (v, name, min, max) => {\n  const n = Number(v);\n  if (!Number.isFinite(n) || n < min || n > max) problems.push(name + ' must be a number from ' + min + ' to ' + max + ' (got ' + JSON.stringify(v) + ')');\n  return n;\n};\nconst lookbackDays = num(s.lookbackDays, 'lookbackDays', 1, 60);\nconst maxLeadsPerRun = num(s.maxLeadsPerRun, 'maxLeadsPerRun', 1, 500);\nconst maxApifyChargeUsd = num(s.maxApifyChargeUsd, 'maxApifyChargeUsd', 0.05, 100);\nconst minNewMoneyUsd = num(s.minNewMoneyUsd, 'minNewMoneyUsd', 0, 1e12);\nconst largeRaiseUsd = num(s.largeRaiseUsd, 'largeRaiseUsd', 0, 1e12);\nconst list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);\nconst states = list(s.states).map((x) => x.toUpperCase());\nfor (const st of states) if (!/^[A-Z]{2}$/.test(st)) problems.push('states must be 2-letter codes separated by commas (got ' + st + ')');\nif (!dryRun) {\n  if (!s.spreadsheetId || String(s.spreadsheetId).startsWith('YOUR_')) problems.push('spreadsheetId is still the placeholder YOUR_GOOGLE_SHEET_ID');\n  if (!s.slackChannel || String(s.slackChannel).startsWith('YOUR_')) problems.push('slackChannel is still the placeholder YOUR_SLACK_CHANNEL_ID');\n  if (!s.digestEmailTo || String(s.digestEmailTo).startsWith('YOUR_')) problems.push('digestEmailTo is still the placeholder YOUR_EMAIL');\n}\nconst today = DateTime.now();\nconst settings = {\n  dryRun,\n  lookbackDays, maxLeadsPerRun, maxApifyChargeUsd, minNewMoneyUsd, largeRaiseUsd,\n  states,\n  industries: list(s.industries).map((x) => x.toLowerCase()),\n  excludeIndustries: list(s.excludeIndustries).map((x) => x.toLowerCase()),\n  includeNoNewMoneyAmendments: s.includeNoNewMoneyAmendments === true,\n  enableAiOpener: s.enableAiOpener === true,\n  enableHubSpot: s.enableHubSpot === true,\n  spreadsheetId: String(s.spreadsheetId || ''),\n  leadsTab: String(s.leadsTab || 'Leads'),\n  slackChannel: String(s.slackChannel || ''),\n  digestEmailTo: String(s.digestEmailTo || ''),\n  dateFrom: today.minus({ days: lookbackDays }).toFormat('yyyy-MM-dd'),\n  dateTo: today.toFormat('yyyy-MM-dd'),\n  settingsOk: problems.length === 0,\n  settingsProblems: problems,\n};\nreturn [{ json: settings }];"
+      },
+      "id": "9752b4e4-cda1-45c2-b091-545bd27e1d2c",
+      "name": "Check settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ccf34bc3-3e1f-49e4-9a3b-ecec3f979c52",
+              "leftValue": "={{ $json.settingsOk }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cf795e24-f152-4b8b-8096-034286b4e6e5",
+      "name": "Settings valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        960,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d41be704-c03c-4fbb-9196-be2008f34865",
+              "leftValue": "={{ $json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d84fb202-f79a-4d72-8f42-f43b224a37ee",
+      "name": "Dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1200,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Real SEC Form D rows from Good Works Studio sample runs (public EDGAR data). Phone numbers are left out.\n// sampleLoggedAccessions imitates filings already saved in the Google Sheet, so dedupe is visible.\nconst sampleFilings = [{\"companyName\":\"C5R Corp.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":55997479,\"newMoneyRaisedUsd\":55997479,\"primaryContactName\":\"Ryan Smith\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"SAN FRANCISCO\",\"state\":\"CA\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"2172235\",\"accessionNumber\":\"0002172235-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2172235/000217223526000002/0002172235-26-000002-index.htm\"},{\"companyName\":\"CodeRabbit Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":53269947,\"newMoneyRaisedUsd\":53269947,\"primaryContactName\":\"Harjot Gill\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"SAN FRANCISCO\",\"state\":\"CA\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"2014393\",\"accessionNumber\":\"0002014393-26-000005\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2014393/000201439326000005/0002014393-26-000005-index.htm\"},{\"companyName\":\"Kayak Therapeutics, Inc.\",\"industryGroup\":\"Biotechnology\",\"isOperatingCompany\":true,\"amountSoldUsd\":37718113,\"newMoneyRaisedUsd\":37718113,\"primaryContactName\":\"Josiah Hornblower\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"AUSTIN\",\"state\":\"TX\",\"filingDate\":\"2026-12-23\",\"isAmendment\":false,\"cik\":\"2088831\",\"accessionNumber\":\"0002088831-26-000003\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2088831/000208883126000003/0002088831-26-000003-index.htm\"},{\"companyName\":\"Continuity Biosciences, LLC\",\"industryGroup\":\"Biotechnology\",\"isOperatingCompany\":true,\"amountSoldUsd\":12126146,\"newMoneyRaisedUsd\":12126146,\"primaryContactName\":\"Ramakrishna Venugopalan\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"BRADENTON\",\"state\":\"FL\",\"filingDate\":\"2026-12-23\",\"isAmendment\":false,\"cik\":\"2029079\",\"accessionNumber\":\"0002029079-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2029079/000202907926000002/0002029079-26-000002-index.htm\"},{\"companyName\":\"Mindsmith Learning, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":11950000,\"newMoneyRaisedUsd\":11950000,\"primaryContactName\":\"Zachary Allen\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"OREM\",\"state\":\"UT\",\"filingDate\":\"2026-12-23\",\"isAmendment\":false,\"cik\":\"2077098\",\"accessionNumber\":\"0002077098-26-000004\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2077098/000207709826000004/0002077098-26-000004-index.htm\"},{\"companyName\":\"Regime Labs Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":10560000,\"newMoneyRaisedUsd\":10560000,\"primaryContactName\":\"Charles Edward Selkirk Roberts\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"DOVER\",\"state\":\"DE\",\"filingDate\":\"2026-12-23\",\"isAmendment\":false,\"cik\":\"2167799\",\"accessionNumber\":\"0000919574-26-008590\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2167799/000091957426008590/0000919574-26-008590-index.htm\"},{\"companyName\":\"Blue Earth Systems, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":16249993,\"newMoneyRaisedUsd\":16249993,\"primaryContactName\":\"Benjamin Hamlington\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"Alexandria\",\"state\":\"VA\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"2172057\",\"accessionNumber\":\"0002172057-26-000001\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2172057/000217205726000001/0002172057-26-000001-index.htm\"},{\"companyName\":\"NIMBLE PRECISION, INC.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":65794499,\"newMoneyRaisedUsd\":29758730,\"primaryContactName\":\"JEFFREY MCALVAY\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"MIDDLETOWN\",\"state\":\"DE\",\"filingDate\":\"2026-12-28\",\"isAmendment\":true,\"cik\":\"2008251\",\"accessionNumber\":\"0002008251-26-000003\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2008251/000200825126000003/0002008251-26-000003-index.htm\"},{\"companyName\":\"Sonomotion Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":35134855,\"newMoneyRaisedUsd\":35134855,\"primaryContactName\":\"Oren Levy\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"SAN MATEO\",\"state\":\"CA\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"1680126\",\"accessionNumber\":\"0001680126-26-000003\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/1680126/000168012626000003/0001680126-26-000003-index.htm\"},{\"companyName\":\"FS2 Business, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":7849997,\"newMoneyRaisedUsd\":7849997,\"primaryContactName\":\"Sanghoon Bae\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"SAINT LOUIS\",\"state\":\"MO\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"2052932\",\"accessionNumber\":\"0002052932-26-000001\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2052932/000205293226000001/0002052932-26-000001-index.htm\"},{\"companyName\":\"Testudo Global, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":5749994,\"newMoneyRaisedUsd\":5749994,\"primaryContactName\":\"George Lewin Smith\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"SAN FRANCISCO\",\"state\":\"CA\",\"filingDate\":\"2026-12-28\",\"isAmendment\":false,\"cik\":\"2172055\",\"accessionNumber\":\"0002172055-26-000001\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2172055/000217205526000001/0002172055-26-000001-index.htm\"},{\"companyName\":\"Thrive Health Tech, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":31468073,\"newMoneyRaisedUsd\":31468073,\"primaryContactName\":\"John Anderson\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"NASHVILLE\",\"state\":\"TN\",\"filingDate\":\"2026-12-22\",\"isAmendment\":false,\"cik\":\"2082802\",\"accessionNumber\":\"0002082802-26-000001\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2082802/000208280226000001/0002082802-26-000001-index.htm\"},{\"companyName\":\"Siftsy, LLC\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":395000,\"newMoneyRaisedUsd\":0,\"primaryContactName\":\"Leon Lyakovetsky\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"NEW YORK\",\"state\":\"NY\",\"filingDate\":\"2026-12-23\",\"isAmendment\":true,\"cik\":\"0002171147\",\"accessionNumber\":\"0002171147-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2171147/000217114726000002/0002171147-26-000002-index.htm\"},{\"companyName\":\"Condra, Inc\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":75000,\"newMoneyRaisedUsd\":0,\"primaryContactName\":\"George Edison Sens\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"Wexford\",\"state\":\"PA\",\"filingDate\":\"2026-12-23\",\"isAmendment\":true,\"cik\":\"0002170767\",\"accessionNumber\":\"0002170767-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2170767/000217076726000002/0002170767-26-000002-index.htm\"},{\"companyName\":\"WaterScore, Inc.\",\"industryGroup\":\"Other Technology\",\"isOperatingCompany\":true,\"amountSoldUsd\":300000,\"newMoneyRaisedUsd\":0,\"primaryContactName\":\"Timothy J Hazlett\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"CRAIG\",\"state\":\"CO\",\"filingDate\":\"2026-12-23\",\"isAmendment\":true,\"cik\":\"0002167446\",\"accessionNumber\":\"0002167446-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2167446/000216744626000002/0002167446-26-000002-index.htm\"},{\"companyName\":\"Exotics Network, Inc.\",\"industryGroup\":\"Other\",\"isOperatingCompany\":true,\"amountSoldUsd\":1500000,\"newMoneyRaisedUsd\":0,\"primaryContactName\":\"Adal Adonis Ordonez\",\"primaryContactRole\":\"Executive Officer\",\"city\":\"AUSTIN\",\"state\":\"TX\",\"filingDate\":\"2026-12-23\",\"isAmendment\":true,\"cik\":\"0002160369\",\"accessionNumber\":\"0002160369-26-000002\",\"sourceUrl\":\"https://www.sec.gov/Archives/edgar/data/2160369/000216036926000002/0002160369-26-000002-index.htm\"}];\nconst sampleLoggedAccessions = [\"0002014393-26-000005\",\"0002077098-26-000004\"];\nreturn sampleFilings.map((f) => ({ json: Object.assign({}, f, { sampleLoggedAccessions }) }));"
+      },
+      "id": "7a1e70e0-c9fc-41a9-8144-91b024d953aa",
+      "name": "Load sample filings and sheet history",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.apify.com/v2/acts/goodworksstudio~sec-form-d-funding-leads-enriched/run-sync-get-dataset-items?format=json&memory=512&timeout=280&maxTotalChargeUsd={{ $json.maxApifyChargeUsd }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ dateFrom: $json.dateFrom, dateTo: $json.dateTo, operatingCompaniesOnly: true, computeNewMoneyDelta: true, maxItems: $json.maxLeadsPerRun }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "51c6cf10-123d-480b-803b-b78f4beacc1b",
+      "name": "Fetch SEC Form D leads from Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        20
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "391a81ec-31f8-4006-913b-fd99ba3c97f9",
+              "leftValue": "={{ $json.error }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "54e14ffb-9ba1-4af4-b42f-a47c3e4c9e66",
+      "name": "Check Actor response",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1570,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6534cebf-e3c8-48a0-a844-c9e78c56c7ab",
+              "leftValue": "={{ $json.error }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2cd9f35b-49b4-47f9-92fa-0446061a908e",
+      "name": "Check sheet history",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1820,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.leadsTab }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "ed034fd5-40e3-49a3-911a-4781eade7c82",
+      "name": "Read leads already logged",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1700,
+        20
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check settings').first().json;\nconst dry = cfg.dryRun === true;\n// Each branch reaches this node on its own, so read each source by name instead of from $input.\nconst rows = dry\n  ? $('Load sample filings and sheet history').all().map((i) => i.json || {})\n  : $('Fetch SEC Form D leads from Apify').all().map((i) => i.json || {}).concat($('Read leads already logged').all().map((i) => i.json || {}));\nconst logged = new Set();\nconst filings = [];\nfor (const r of rows) {\n  if (dry) {\n    filings.push(r);\n    for (const a of r.sampleLoggedAccessions || []) logged.add(String(a));\n  } else if (r.companyName !== undefined && r.accessionNumberLogged === undefined) {\n    filings.push(r);\n  } else if (r.accessionNumberLogged) {\n    logged.add(String(r.accessionNumberLogged));\n  }\n}\nconst stats = { fetched: 0, alreadyLogged: 0, duplicateInRun: 0, noNewMoney: 0, belowMinimum: 0, outsideStates: 0, outsideIndustries: 0, excludedIndustry: 0, notOperating: 0 };\nconst seen = new Set();\nconst kept = [];\nconst money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');\nfor (const f of filings) {\n  if (!f || !f.companyName) continue;\n  stats.fetched++;\n  const acc = String(f.accessionNumber || f.sourceUrl || f.companyName + '|' + f.filingDate);\n  if (logged.has(acc)) { stats.alreadyLogged++; continue; }\n  if (seen.has(acc)) { stats.duplicateInRun++; continue; }\n  seen.add(acc);\n  if (f.isOperatingCompany === false) { stats.notOperating++; continue; }\n  const newMoney = Number(f.newMoneyRaisedUsd || 0);\n  const state = String(f.state || '').toUpperCase();\n  const industry = String(f.industryGroup || '');\n  const ind = industry.toLowerCase();\n  if (cfg.states.length && !cfg.states.includes(state)) { stats.outsideStates++; continue; }\n  if (cfg.industries.length && !cfg.industries.some((k) => ind.includes(k))) { stats.outsideIndustries++; continue; }\n  if (cfg.excludeIndustries.some((k) => ind.includes(k))) { stats.excludedIndustry++; continue; }\n  if (newMoney <= 0 && !cfg.includeNoNewMoneyAmendments) { stats.noNewMoney++; continue; }\n  if (newMoney > 0 && newMoney < cfg.minNewMoneyUsd) { stats.belowMinimum++; continue; }\n  const isAmendment = f.isAmendment === true;\n  const raiseType = newMoney <= 0 ? 'Amendment, no new money' : (isAmendment ? 'Follow-on raise (amendment)' : 'New raise (first Form D)');\n  const tier = newMoney >= cfg.largeRaiseUsd ? 'Large raise' : 'Standard raise';\n  const contact = f.primaryContactName || '';\n  const opener = newMoney > 0\n    ? 'Congrats on the ' + money(newMoney) + ' ' + (isAmendment ? 'follow-on raise' : 'raise') + ' ' + f.companyName + ' reported to the SEC on ' + f.filingDate + '.'\n    : f.companyName + ' filed a Form D amendment on ' + f.filingDate + ' with no new money since its prior filing.';\n  kept.push({\n    accessionNumberLogged: acc,\n    filingDate: f.filingDate || '',\n    companyName: f.companyName,\n    raiseType,\n    tier,\n    newMoneyRaisedUsd: newMoney,\n    cumulativeSoldUsd: Number(f.amountSoldUsd || 0),\n    industryGroup: industry,\n    contactName: contact,\n    contactRole: f.primaryContactRole || '',\n    phone: f.phone || '',\n    city: f.city || '',\n    state,\n    outreachOpener: opener,\n    openerSource: 'rules',\n    secFilingUrl: f.sourceUrl || f.edgarUrl || '',\n    cik: String(f.cik || ''),\n  });\n}\nkept.sort((a, b) => b.newMoneyRaisedUsd - a.newMoneyRaisedUsd);\nconst summary = Object.assign({ dryRun: dry, newLeads: kept.length, windowFrom: cfg.dateFrom, windowTo: cfg.dateTo }, stats);\nif (!kept.length) return [{ json: Object.assign({ noNewLeads: true }, summary) }];\nreturn kept.map((k) => ({ json: Object.assign({ noNewLeads: false }, k, { runSummary: summary }) }));"
+      },
+      "id": "d607ad2f-6bb6-4c23-bd08-37698d8ae012",
+      "name": "Dedupe, filter and route leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2180,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6c0f6408-fc26-4b37-89ec-41547a3b1dd8",
+              "leftValue": "={{ $json.noNewLeads }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "97f83ad0-ac67-47de-8582-22d059f20ad3",
+      "name": "Any new leads?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2420,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dd7ca0ec-e429-4697-bf29-0b5bda9813a7",
+              "leftValue": "={{ $('Check settings').first().json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4a710dbd-36e3-4926-8f72-eafe3902650b",
+      "name": "Dry run (skip writes)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2660,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.leadsTab }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "accessionNumberLogged": "={{ $json.accessionNumberLogged }}",
+            "filingDate": "={{ $json.filingDate }}",
+            "companyName": "={{ $json.companyName }}",
+            "raiseType": "={{ $json.raiseType }}",
+            "tier": "={{ $json.tier }}",
+            "newMoneyRaisedUsd": "={{ $json.newMoneyRaisedUsd }}",
+            "cumulativeSoldUsd": "={{ $json.cumulativeSoldUsd }}",
+            "industryGroup": "={{ $json.industryGroup }}",
+            "contactName": "={{ $json.contactName }}",
+            "contactRole": "={{ $json.contactRole }}",
+            "phone": "={{ $json.phone }}",
+            "city": "={{ $json.city }}",
+            "state": "={{ $json.state }}",
+            "outreachOpener": "={{ $json.outreachOpener }}",
+            "secFilingUrl": "={{ $json.secFilingUrl }}",
+            "loggedAt": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "5b608066-0b45-4edc-b199-08cc5944e622",
+      "name": "Log new leads to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2900,
+        -320
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Google Sheets returns the written row; keep the full lead objects from the routing step.\nreturn $('Dedupe, filter and route leads').all().filter((i) => i.json.noNewLeads === false);"
+      },
+      "id": "2d0194db-2296-4811-9ddc-080670e000e9",
+      "name": "Restore lead fields after logging",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3140,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d38dad17-2401-4fdb-b4be-a868e0932138",
+              "leftValue": "={{ $('Check settings').first().json.enableAiOpener }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0266d5d1-02f9-4fdd-9eb8-186ea3daae41",
+      "name": "AI opener enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3380,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write one friendly, factual first sentence for a sales email to {{ $json.contactName || 'the team' }} at {{ $json.companyName }}. Facts you may use: {{ $json.raiseType }}, new money raised {{ $json.newMoneyRaisedUsd }} USD, industry {{ $json.industryGroup }}, located in {{ $json.city }}, {{ $json.state }}, filed with the SEC on {{ $json.filingDate }}. Rules: use only these facts, do not invent investors, products or numbers, no greeting, no sign-off, under 30 words. Reply with the sentence only.",
+        "batching": {}
+      },
+      "id": "964f1fbc-4b2c-4336-ac45-91ba7c5e4a35",
+      "name": "Write outreach opener (AI, optional)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        3620,
+        -440
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "options": {}
+      },
+      "id": "2a0fa1c6-8f67-4a6b-b1e1-b0dc43b2f8fc",
+      "name": "OpenAI chat model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        3620,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = $('Restore lead fields after logging').all().map((i) => i.json);\nconst ai = $input.all().map((i) => i.json || {});\nreturn leads.map((lead, idx) => {\n  const a = ai[idx] || {};\n  const text = String(a.text || a.response || '').trim().replace(/^[\\\"']|[\\\"']$/g, '');\n  const words = text.split(/\\s+/).filter(Boolean).length;\n  const ok = text && !a.error && words >= 5 && words <= 40 && !/\\n/.test(text);\n  return { json: Object.assign({}, lead, ok ? { outreachOpener: text, openerSource: 'ai' } : { openerSource: 'rules' }) };\n});"
+      },
+      "id": "6e45415d-89a7-4ee5-b359-54511d6fa971",
+      "name": "Keep AI opener or fall back to rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3860,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "bfe23e0c-1925-4c42-8bcd-9da8b6473ab0",
+      "name": "Merge opener paths",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        4100,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3d8e857c-0dee-40d4-b954-ed90d0644102",
+              "leftValue": "={{ $('Check settings').first().json.enableHubSpot }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "99d437dd-6d57-4f9f-9a78-6902c3b91d8f",
+      "name": "HubSpot enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4340,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/companies/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ filterGroups: [{ filters: [{ propertyName: 'name', operator: 'EQ', value: $json.companyName }] }], properties: ['name'], limit: 1 }) }}",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 3,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "f9623a80-f4df-4974-a649-a9dccdb19137",
+      "name": "Find company in HubSpot by name",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4580,
+        -460
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = $('Merge opener paths').all().map((i) => i.json);\nconst res = $input.all().map((i) => i.json || {});\nreturn leads.map((lead, idx) => {\n  const r = res[idx] || {};\n  let hubspotAction = 'skip';\n  let hubspotCompanyId = '';\n  if (!r.error && Array.isArray(r.results)) {\n    if (r.results.length) { hubspotAction = 'update'; hubspotCompanyId = String(r.results[0].id); }\n    else hubspotAction = 'create';\n  }\n  return { json: Object.assign({}, lead, { hubspotAction, hubspotCompanyId }) };\n});"
+      },
+      "id": "639a626c-c3b7-4eec-9b8f-f9eb6b41dda5",
+      "name": "Decide create, update or skip",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4820,
+        -460
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "90474ed5-6c69-48f5-ba79-1aee1dadbdf4",
+                    "leftValue": "={{ $json.hubspotAction }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "create"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "create"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6a85949b-0511-4968-b779-c02b356cfbce",
+                    "leftValue": "={{ $json.hubspotAction }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "update"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "skip"
+        }
+      },
+      "id": "73143ef3-3af3-4e84-8ee8-1b1fa97c6a98",
+      "name": "Route HubSpot action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        5060,
+        -460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/companies",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { name: $json.companyName, city: $json.city, state: $json.state, phone: $json.phone, description: 'SEC Form D ' + $json.raiseType + ' filed ' + $json.filingDate + ': ' + $json.newMoneyRaisedUsd + ' USD new money. ' + $json.secFilingUrl } }) }}",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 3,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "60ebb93b-2630-4e6c-b1ec-44329f6e1774",
+      "name": "Create HubSpot company",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        5300,
+        -600
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/companies/{{ $json.hubspotCompanyId }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { description: 'SEC Form D ' + $json.raiseType + ' filed ' + $json.filingDate + ': ' + $json.newMoneyRaisedUsd + ' USD new money. ' + $json.secFilingUrl } }) }}",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 3,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "6d0e6192-ffba-4182-8c9c-30458756f685",
+      "name": "Update HubSpot company",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        5300,
+        -440
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check settings').first().json;\nconst leads = $('Merge opener paths').all().map((i) => i.json).filter((l) => l.noNewLeads === false);\nconst money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');\nconst total = leads.reduce((s, l) => s + Number(l.newMoneyRaisedUsd || 0), 0);\nconst large = leads.filter((l) => l.tier === 'Large raise').length;\nconst lines = leads.slice(0, 25).map((l, i) => (i + 1) + '. ' + l.companyName + ' (' + (l.city ? l.city + ', ' : '') + l.state + ') - ' + money(l.newMoneyRaisedUsd) + ' new money - ' + l.raiseType + ' - ' + l.tier + '\\n    Contact: ' + (l.contactName || 'n/a') + (l.contactRole ? ' (' + l.contactRole + ')' : '') + (l.phone ? ' | ' + l.phone : '') + '\\n    Opener: ' + l.outreachOpener + '\\n    SEC: ' + l.secFilingUrl);\nconst more = leads.length > 25 ? '\\n...and ' + (leads.length - 25) + ' more in the Google Sheet.' : '';\nconst summary = (leads[0] && leads[0].runSummary) || {};\nconst skipped = 'Skipped: ' + (summary.alreadyLogged || 0) + ' already logged, ' + (summary.noNewMoney || 0) + ' amendments with no new money, ' + (summary.belowMinimum || 0) + ' below minimum, ' + ((summary.outsideStates || 0) + (summary.outsideIndustries || 0) + (summary.excludedIndustry || 0)) + ' outside state/industry filters.';\nconst header = 'Fresh money: ' + leads.length + ' new SEC Form D lead' + (leads.length === 1 ? '' : 's') + ' (' + money(total) + ' new money, ' + large + ' large raise' + (large === 1 ? '' : 's') + '), filings ' + cfg.dateFrom + ' to ' + cfg.dateTo;\nconst text = header + '\\n' + skipped + '\\n\\n' + lines.join('\\n') + more;\nconst html = '<p><b>' + header + '</b><br>' + skipped + '</p><ol>' + leads.slice(0, 25).map((l) => '<li><b>' + l.companyName + '</b> (' + (l.city ? l.city + ', ' : '') + l.state + ') - ' + money(l.newMoneyRaisedUsd) + ' new money - ' + l.raiseType + '<br>Contact: ' + (l.contactName || 'n/a') + (l.phone ? ' | ' + l.phone : '') + '<br>Opener: ' + l.outreachOpener + '<br><a href=\"' + l.secFilingUrl + '\">SEC filing</a></li>').join('') + '</ol>';\nreturn [{ json: { subject: header, digestText: text, digestHtml: html, leadCount: leads.length, totalNewMoneyUsd: total } }];"
+      },
+      "id": "73814513-deaa-4967-b69a-17419bf3bb83",
+      "name": "Build new-money digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5540,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.digestText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "643c3b4a-d7c3-4d4c-858f-c521fd2eb671",
+      "name": "Post digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        5780,
+        -340
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Check settings').first().json.digestEmailTo }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.digestHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "337a29d7-4a51-4e3d-b09a-258d42f04876",
+      "name": "Email digest with Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5780,
+        -160
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check settings').first().json;\nconst items = $('Dedupe, filter and route leads').all().map((i) => i.json);\nconst leads = items.filter((l) => l.noNewLeads === false);\nconst summary = leads.length ? leads[0].runSummary : items[0];\nconst money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');\nconst lines = leads.map((l, i) => (i + 1) + '. ' + l.companyName + ' (' + l.state + ') - ' + money(l.newMoneyRaisedUsd) + ' new - ' + l.raiseType + ' - ' + l.tier + ' | opener: ' + l.outreachOpener);\nreturn [{ json: {\n  mode: 'DRY RUN - sample data, no credentials used, nothing written or sent',\n  settingsUsed: { minNewMoneyUsd: cfg.minNewMoneyUsd, largeRaiseUsd: cfg.largeRaiseUsd, states: cfg.states, industries: cfg.industries, excludeIndustries: cfg.excludeIndustries },\n  summary,\n  digestPreview: leads.length ? lines.join('\\n') : 'No new leads: a live run would stop here without writing or posting.',\n  leads,\n} }];"
+      },
+      "id": "2df4791e-b2d6-497e-8391-af1c673035af",
+      "name": "Dry-run preview (nothing is written)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2900,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "494ebcfa-5bb2-44c0-ac31-542e3da4cca1",
+              "leftValue": "={{ $('Check settings').first().json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "279a6bd1-2907-4d73-a16d-27778e312dfe",
+      "name": "Quiet: dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2660,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Check settings').first().json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ 'SEC Form D check ' + $json.windowFrom + ' to ' + $json.windowTo + ': no new matching raises today. Filings checked: ' + $json.fetched + ', already logged: ' + $json.alreadyLogged + ', no new money: ' + $json.noNewMoney + '.' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "863f0feb-d052-4477-80c0-29fe9a85595d",
+      "name": "Post quiet-day note to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2900,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Check settings').first().json;\nconst j = $input.first().json || {};\nlet problem;\nif (cfg.settingsOk === false) problem = 'Settings problem: ' + (cfg.settingsProblems || []).join('; ');\nelse if (j.error) problem = 'A step failed: ' + (typeof j.error === 'string' ? j.error : (j.error.message || JSON.stringify(j.error)));\nelse problem = 'Unexpected response from the data source: ' + JSON.stringify(j).slice(0, 300);\nreturn [{ json: { problem, dryRun: cfg.dryRun, slackChannel: cfg.slackChannel, checkedAt: $now.toISO() } }];"
+      },
+      "id": "6fce9f40-9f06-46e8-a5c4-acf61e3fcf80",
+      "name": "Describe the problem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "af40588f-5dce-4ec3-b210-4b8d6aca848f",
+              "leftValue": "={{ $json.dryRun }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8a607af-2d3b-4970-a02f-46febdf65959",
+      "name": "Problem during dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { mode: 'DRY RUN - problem found, nothing sent', problem: $json.problem } }];"
+      },
+      "id": "b3f874ab-4561-4379-8885-dc99217e90a1",
+      "name": "Dry-run problem preview",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2180,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannel }}",
+          "mode": "id"
+        },
+        "text": "={{ 'SEC Form D lead workflow needs attention: ' + $json.problem }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "0ffe24fa-f7a4-40fc-bac2-f14d3deaaa59",
+      "name": "Post problem alert to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2180,
+        520
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "51bb6ede-5bef-4f69-a092-1e05cf3b99c4",
+      "name": "When this workflow errors",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ 'SEC Form D lead workflow failed: ' + ($json.execution && $json.execution.error ? $json.execution.error.message : 'unknown error') + ($json.execution && $json.execution.lastNodeExecuted ? ' (node: ' + $json.execution.lastNodeExecuted + ')' : '') }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "42c83c74-8cfd-444e-851c-675e41c316d7",
+      "name": "Post workflow error alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        260,
+        640
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Find companies that just raised new money (SEC Form D) and send only new leads to Sheets, HubSpot, Slack and email\n\n**Outcome and guardrails:** sales and BD teams get operating companies that reported **new** money on SEC Form D, not amendments that only repeat old totals. Guardrails: dedupe by SEC accession number against your Google Sheet, a spend cap on the Apify run, a settings check before anything is paid for, a quiet-day note, an error branch, and a rule-based opener if the optional AI step fails. A **zero-account dry run** sends built-in sample filings through the same dedupe and filters and stops before any write. By Good Works Studio.\n\n### How it works\n1. The dry-run, manual or weekday trigger feeds **Lead settings**.\n2. A dry run loads sample filings plus sample sheet history. A live run calls the Apify Actor, then reads the leads already logged.\n3. Leads already logged are skipped. Filters: new-money minimum, states, industries.\n4. Live runs log new leads, optionally add an AI opener and sync HubSpot, then post one Slack and email digest.\n\n### Setup\n- [ ] Click **Dry run with sample data (no accounts)**. No credentials needed.\n- [ ] Add Apify Header Auth (Authorization: Bearer + your Apify token), Google Sheets, Slack and Gmail credentials.\n- [ ] In **Lead settings**, replace the spreadsheet, Slack channel and email placeholders. Create the Leads tab with the columns in the red note.\n- [ ] Set dryRun to false, test with **Run now (manual)**, then publish. Set this workflow as its own error workflow.\n\n### Customization\nChange minimums, states and industries in **Lead settings**. Turn on enableAiOpener (needs OpenAI) or enableHubSpot.\n\n**Limitation:** Form D is a self-reported notice of an exempt offering, not proof that a round closed.",
+        "height": 1120,
+        "width": 740
+      },
+      "id": "a8d1f6c2-13d1-4dd2-a4cc-1e73f74b762f",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -700
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 - Triggers and settings\nDry-run, manual and weekday triggers feed one settings node. dryRun is true by default, so nothing is written until you switch it off.",
+        "height": 380,
+        "width": 1120,
+        "color": 7
+      },
+      "id": "0b824fd1-8e0f-4e58-912d-627df988e1c7",
+      "name": "Section 1 - Triggers and settings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -460
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 - Sample data or live sources\nDry runs use built-in sample filings and history. Live runs call the Actor with a spend cap and read the leads already logged. Failures go to the problem branch.",
+        "height": 340,
+        "width": 920,
+        "color": 7
+      },
+      "id": "c9886539-4261-4d83-8670-dcac1e2fc6eb",
+      "name": "Section 2 - Sample data or live sources",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1180,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 - Dedupe, filter and route\nSkips accession numbers already logged, drops amendments with no new money, applies your minimum, state and industry filters, and labels each lead by raise type and size.",
+        "height": 340,
+        "width": 460,
+        "color": 7
+      },
+      "id": "60103961-977f-4788-af24-444f66ee508e",
+      "name": "Section 3 - Dedupe, filter and route",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2140,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4 - Log, enrich and deliver\nLive runs log new leads, optionally add an AI opener and sync HubSpot without duplicates, then send one digest to Slack and email. Dry runs stop at the preview.",
+        "height": 540,
+        "width": 3380,
+        "color": 7
+      },
+      "id": "11354b0f-31ad-424c-9fde-05bed41b2f86",
+      "name": "Section 4 - Log, enrich and deliver",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        -880
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5 - Quiet days and problems\nNo new leads: live runs post a short quiet-day note. Bad settings, a failed Actor call or a sheet error post one problem alert. The error trigger catches anything else.",
+        "height": 520,
+        "width": 2440,
+        "color": 7
+      },
+      "id": "04cb8110-c7a1-4dfa-9819-b2932b59faca",
+      "name": "Section 5 - Quiet days and problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Create the Leads tab first with this header row: accessionNumberLogged, filingDate, companyName, raiseType, tier, newMoneyRaisedUsd, cumulativeSoldUsd, industryGroup, contactName, contactRole, phone, city, state, outreachOpener, secFilingUrl, loggedAt",
+        "height": 180,
+        "width": 440,
+        "color": 3
+      },
+      "id": "aea68cbc-9c5a-4d4f-8c2c-b52c3c1029f2",
+      "name": "Warning - Leads tab columns",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Dry run with sample data (no accounts)": {
+      "main": [
+        [
+          {
+            "node": "Mark dry run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now (manual)": {
+      "main": [
+        [
+          {
+            "node": "Mark live run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every weekday morning": {
+      "main": [
+        [
+          {
+            "node": "Mark live run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark dry run": {
+      "main": [
+        [
+          {
+            "node": "Lead settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark live run": {
+      "main": [
+        [
+          {
+            "node": "Lead settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead settings": {
+      "main": [
+        [
+          {
+            "node": "Check settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check settings": {
+      "main": [
+        [
+          {
+            "node": "Settings valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings valid?": {
+      "main": [
+        [
+          {
+            "node": "Dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry run?": {
+      "main": [
+        [
+          {
+            "node": "Load sample filings and sheet history",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch SEC Form D leads from Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load sample filings and sheet history": {
+      "main": [
+        [
+          {
+            "node": "Dedupe, filter and route leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form D leads from Apify": {
+      "main": [
+        [
+          {
+            "node": "Check Actor response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Actor response": {
+      "main": [
+        [
+          {
+            "node": "Read leads already logged",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read leads already logged": {
+      "main": [
+        [
+          {
+            "node": "Check sheet history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check sheet history": {
+      "main": [
+        [
+          {
+            "node": "Dedupe, filter and route leads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe, filter and route leads": {
+      "main": [
+        [
+          {
+            "node": "Any new leads?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new leads?": {
+      "main": [
+        [
+          {
+            "node": "Dry run (skip writes)?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiet: dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quiet: dry run?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run preview (nothing is written)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post quiet-day note to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry run (skip writes)?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run preview (nothing is written)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log new leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log new leads to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Restore lead fields after logging",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore lead fields after logging": {
+      "main": [
+        [
+          {
+            "node": "AI opener enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI opener enabled?": {
+      "main": [
+        [
+          {
+            "node": "Write outreach opener (AI, optional)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge opener paths",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Write outreach opener (AI, optional)": {
+      "main": [
+        [
+          {
+            "node": "Keep AI opener or fall back to rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep AI opener or fall back to rules": {
+      "main": [
+        [
+          {
+            "node": "Merge opener paths",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge opener paths": {
+      "main": [
+        [
+          {
+            "node": "HubSpot enabled?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build new-money digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot enabled?": {
+      "main": [
+        [
+          {
+            "node": "Find company in HubSpot by name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find company in HubSpot by name": {
+      "main": [
+        [
+          {
+            "node": "Decide create, update or skip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide create, update or skip": {
+      "main": [
+        [
+          {
+            "node": "Route HubSpot action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route HubSpot action": {
+      "main": [
+        [
+          {
+            "node": "Create HubSpot company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update HubSpot company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build new-money digest": {
+      "main": [
+        [
+          {
+            "node": "Post digest to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email digest with Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe the problem": {
+      "main": [
+        [
+          {
+            "node": "Problem during dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Problem during dry run?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run problem preview",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post problem alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When this workflow errors": {
+      "main": [
+        [
+          {
+            "node": "Post workflow error alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI chat model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write outreach opener (AI, optional)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "Sales and business development teams get operating companies that just reported NEW money on SEC Form D, without amendments that only repeat old totals. A dry-run trigger runs built-in sample filings with no accounts. Live runs (manual or weekday schedule) call the Good Works Studio SEC Form D Actor with a spend cap, skip filings already logged in Google Sheets (by SEC accession number), drop amendments with no new money, and filter by minimum new money, state and industry from one settings node. New leads are logged to Google Sheets, can get an optional AI outreach opener (with a rule-based fallback) and an optional HubSpot company sync that updates existing companies instead of duplicating them, then go out as one Slack and email digest. Quiet days, bad settings, failed calls and workflow errors are handled."
+  },
+  "description": "Sales and business development teams get operating companies that just reported NEW money on SEC Form D, without amendments that only repeat old totals. A dry-run trigger runs built-in sample filings with no accounts. Live runs (manual or weekday schedule) call the Good Works Studio SEC Form D Actor with a spend cap, skip filings already logged in Google Sheets (by SEC accession number), drop amendments with no new money, and filter by minimum new money, state and industry from one settings node. New leads are logged to Google Sheets, can get an optional AI outreach opener (with a rule-based fallback) and an optional HubSpot company sync that updates existing companies instead of duplicating them, then go out as one Slack and email digest. Quiet days, bad settings, failed calls and workflow errors are handled."
+}

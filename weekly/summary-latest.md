@@ -2,12 +2,12 @@
 
 Good Works Studio. SEC Form D and D/A filings from 2026-12-22 to 2026-12-29.
 
-- Filings checked on SEC EDGAR: 1119
-- Operating companies after removing funds, SPVs and non-US issuers: 274
-- Companies that reported NEW money in this window (in this pack): 227
-- Operating-company filings with no new money since their prior filing (left out): 47
-- Total new money in this pack: $1,916,071,728
-- Priority tiers: Hot 68, Warm 141, Watch 18
+- Filings checked on SEC EDGAR: 1258
+- Operating companies after removing funds, SPVs and non-US issuers: 311
+- Companies that reported NEW money in this window (in this pack): 262
+- Operating-company filings with no new money since their prior filing (left out): 49
+- Total new money in this pack: $4,184,962,906
+- Priority tiers: Hot 83, Warm 161, Watch 18
 
 ## Top 10 this week
 
@@ -20,9 +20,9 @@ Good Works Studio. SEC Form D and D/A filings from 2026-12-22 to 2026-12-29.
 | Hot | Mindsmith Learning, Inc. | $11,950,000 | UT | Zachary Allen | 2026-12-23 |
 | Hot | Regime Labs Inc. | $10,560,000 | DE | Charles Edward Selkirk Roberts | 2026-12-23 |
 | Hot | Blue Earth Systems, Inc. | $16,249,993 | VA | Benjamin Hamlington | 2026-12-28 |
+| Hot | Fiesta Financial Inc. | $12,760,000 | FL | Wilton Alonzo Whitcomb | 2026-12-29 |
 | Hot | NIMBLE PRECISION, INC. | $29,758,730 | DE | JEFFREY MCALVAY | 2026-12-28 |
-| Hot | Sonomotion Inc. | $35,134,855 | CA | Oren Levy | 2026-12-28 |
-| Hot | FS2 Business, Inc. | $7,849,997 | MO | Sanghoon Bae | 2026-12-28 |
+| Hot | Ramp Business Corp | $2,179,249,400 | NY | Eric Glyman | 2026-12-29 |
 
 ## How to use it
 

@@ -97,16 +97,17 @@ From the verified 512 MB run on December 27, 2026 (build 1.0.7, run `FhIwLl0SKkA
 - `sample-output.csv` — the same verified rows as flat columns
 - `sample-25-fresh-raises.csv` — free 25-row sample of fresh operating-company raises (December 22-28, 2026)
 - `llms.txt` — short factual summary for AI search and assistants
-- `n8n-workflow.json` — import into n8n: Schedule Trigger → SEC Form D Actor → Google Sheets Append Row
+- `n8n-workflow.json` — import into n8n: dry-run, manual or weekday trigger → settings → Apify Actor or built-in sample → dedupe against Google Sheets → filter by new money, state and industry → Google Sheets, optional HubSpot, Slack and email digest, with error alerts
 - `make-blueprint-guide.md` — 3-step Make.com setup
 - `mcp-config.json` — Apify MCP config pinned to this Actor
 
 ## n8n
 
-1. In n8n, import `n8n-workflow.json`. The sticky note on the canvas repeats this setup.
-2. In **Run SEC Form D Actor**, choose credential type Header Auth and select or create **Apify Bearer Auth**. Set the header name to `Authorization` and the value to `Bearer` followed by your own Apify API token. Do not paste the token into a node parameter.
-3. In **Google Sheets Append Row**, connect Google and replace `YOUR_GOOGLE_SHEET_ID`. Add a header row with: filingDate, companyName, industryGroup, leadScore, newMoneyRaisedUsd, amountSoldUsd, primaryContactName, phone, city, state, deltaStatus, sourceUrl.
-4. Run once manually, then turn the daily schedule on.
+1. In n8n, import `n8n-workflow.json`. The sticky notes on the canvas hold the full setup.
+2. Click **Dry run with sample data (no accounts)**. It runs built-in sample filings through the same dedupe and filters and writes nothing.
+3. For live runs, add an Apify Header Auth credential on **Fetch SEC Form D leads from Apify** (header `Authorization`, value `Bearer` plus your own Apify API token), and connect Google Sheets, Slack and Gmail.
+4. In **Lead settings**, replace `YOUR_GOOGLE_SHEET_ID`, `YOUR_SLACK_CHANNEL_ID` and `YOUR_EMAIL`. Create the Leads tab with this header row: accessionNumberLogged, filingDate, companyName, raiseType, tier, newMoneyRaisedUsd, cumulativeSoldUsd, industryGroup, contactName, contactRole, phone, city, state, outreachOpener, secFilingUrl, loggedAt.
+5. Set `dryRun` to false, test with **Run now (manual)**, then publish the workflow and set it as its own error workflow.
 
 ## MCP
 

@@ -1,5 +1,7 @@
 # SEC Form D Operating Company Leads – starter kit
 
+More Good Works Studio tools & free sample: https://goodworksstudio.github.io
+
 ![Demo: SEC Form D operating-company leads, before and after](https://raw.githubusercontent.com/GoodWorksStudio/sec-form-d-starter/main/demo.gif)
 
 By **Good Works Studio**.
